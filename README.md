@@ -2,11 +2,11 @@
 
 **Interactive Swiss Design System, Spring Micro-Interaction Lab & Live Cubic-Bezier Token Studio.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-D4FF3F?style=for-the-badge&labelColor=090A0D)](https://harmfuldz-netizen.github.io/kinetix-ui/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-D4FF3F?style=for-the-badge&labelColor=090A0D)](https://postyzx.github.io/kinetix-ui/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-38BDF8?style=for-the-badge)](#architecture)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94A3B8?style=for-the-badge)](LICENSE)
 
-> **Live Interactive Studio:** [https://harmfuldz-netizen.github.io/kinetix-ui/](https://harmfuldz-netizen.github.io/kinetix-ui/)
+> **Live Interactive Studio:** [https://postyzx.github.io/kinetix-ui/](https://postyzx.github.io/kinetix-ui/)
 
 ---
 
@@ -44,4 +44,4 @@ No frameworks, no bundlers, no build step. Serve directly from GitHub Pages or o
 
 ## License
 
-MIT © 2026 POSTYZX / harmfuldz-netizen. See [LICENSE](LICENSE).
+MIT © 2026 POSTYZX (@postyzx). See [LICENSE](LICENSE).
