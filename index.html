@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetix UI — Spring Micro-Interaction Lab &amp; Token Studio</title>
+  <meta name="description" content="Swiss architectural design system, 4 live CSS token palettes, 6 zero-dependency micro-interactions with 1-click code copy, and an interactive cubic-bezier easing studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="swiss-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Studio Header -->
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-glyph" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M7 17C9.5 17 10.5 7 17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="7" cy="17" r="2" fill="currentColor"/>
+            <circle cx="17" cy="7" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">KINETIX<span class="brand-dot">.UI</span></div>
+          <div class="brand-caption">SWISS MOTION &amp; TOKEN STUDIO</div>
+        </div>
+      </div>
+
+      <!-- 4 Live Theme Palettes -->
+      <div class="palette-switcher" role="group" aria-label="Theme Palette">
+        <button type="button" class="palette-btn is-active" data-theme-pick="obsidian">
+          <span class="swatch-dot" style="background:#d4ff3f;border-color:#0a0b0d"></span>
+          Obsidian Studio
+        </button>
+        <button type="button" class="palette-btn" data-theme-pick="alabaster">
+          <span class="swatch-dot" style="background:#e63b1f;border-color:#f5f3ee"></span>
+          Alabaster Light
+        </button>
+        <button type="button" class="palette-btn" data-theme-pick="cobalt">
+          <span class="swatch-dot" style="background:#38bdf8;border-color:#071021"></span>
+          Cobalt Tech
+        </button>
+        <button type="button" class="palette-btn" data-theme-pick="forest">
+          <span class="swatch-dot" style="background:#2dd4a8;border-color:#08120e"></span>
+          Forest Ink
+        </button>
+      </div>
+
+      <div class="header-cta">
+        <button type="button" class="studio-btn studio-btn-outline" id="btn-copy-tokens">
+          Copy :root Tokens
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="index-badge">DESIGN SYSTEM SPEC · 2026.01 · ZERO DEPENDENCIES</div>
+        <h1 class="hero-title">Tactile Physics.<br />Architectural Precision.</h1>
+        <p class="hero-desc">
+          Six production-ready, zero-dependency micro-interactions and a live cubic-bezier easing laboratory built purely on CSS custom properties and native DOM physics. Play with every specimen, switch palettes live, and copy clean code in one click.
+        </p>
+      </div>
+      <div class="hero-tokens card-frame">
+        <div class="token-bar-head">
+          <span class="mono-label">ACTIVE PALETTE TOKENS</span>
+          <span class="theme-pill" id="active-theme-label">OBSIDIAN STUDIO</span>
+        </div>
+        <div class="token-swatch-list" id="token-swatch-list">
+          <!-- Populated dynamically from computed CSS custom properties -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         INTERACTIVE SPECIMENS GRID (01 – 05)
+    ================================================================= -->
+    <section class="specimens-grid" aria-label="Interactive UI Micro-Interactions">
+
+      <!-- 01: MAGNETIC CURSOR BUTTON -->
+      <article class="specimen card-frame" id="spec-magnetic">
+        <header class="specimen-head">
+          <div>
+            <span class="spec-num">01</span>
+            <h2 class="spec-title">Magnetic Cursor Button</h2>
+          </div>
+          <div class="spec-actions">
+            <button type="button" class="micro-btn" data-inspect="magnetic">Code</button>
+            <button type="button" class="micro-btn is-accent" data-copy-spec="magnetic">Copy Snippet</button>
+          </div>
+        </header>
+        <p class="spec-desc">Damped spring attraction with decoupled inner-label parallax (<code>1.45×</code> depth) driven by pointer delta coordinates.</p>
+
+        <div class="stage stage-magnetic" id="magnetic-stage">
+          <button type="button" class="mag-btn mag-btn-primary" data-magnetic>
+            <span class="mag-inner">Launch Action ↗</span>
+          </button>
+          <button type="button" class="mag-btn mag-btn-ghost" data-magnetic>
+            <span class="mag-inner">Inspect Physics</span>
+          </button>
+        </div>
+
+        <footer class="specimen-controls">
+          <label class="ctrl-inline">
+            <span>Pull Strength</span>
+            <input type="range" id="mag-strength" min="15" max="55" value="32" />
+            <code id="mag-strength-val">0.32</code>
+          </label>
+          <span class="mono-telemetry" id="mag-telemetry">dx: 0.0 · dy: 0.0</span>
+        </footer>
+      </article>
+
+      <!-- 02: CURSOR-TRACKED SPOTLIGHT GLASS CARD -->
+      <article class="specimen card-frame" id="spec-spotlight">
+        <header class="specimen-head">
+          <div>
+            <span class="spec-num">02</span>
+            <h2 class="spec-title">Cursor-Tracked Spotlight Glass</h2>
+          </div>
+          <div class="spec-actions">
+            <button type="button" class="micro-btn" data-inspect="spotlight">Code</button>
+            <button type="button" class="micro-btn is-accent" data-copy-spec="spotlight">Copy Snippet</button>
+          </div>
+        </header>
+        <p class="spec-desc">Multi-card radial border &amp; glass illumination synchronized through pure CSS variables (<code>--mx</code>, <code>--my</code>).</p>
+
+        <div class="stage stage-spotlight" id="spotlight-grid">
+          <div class="spot-card">
+            <div class="spot-content">
+              <span class="spot-kicker">01 / TOKENS</span>
+              <strong>Sub-Pixel Hairlines</strong>
+              <span>1px illuminated rim refraction</span>
+            </div>
+          </div>
+          <div class="spot-card">
+            <div class="spot-content">
+              <span class="spot-kicker">02 / GPU</span>
+              <strong>Composite Only</strong>
+              <span>Zero layout thrashing on move</span>
+            </div>
+          </div>
+          <div class="spot-card">
+            <div class="spot-content">
+              <span class="spot-kicker">03 / GLASS</span>
+              <strong>Adaptive Contrast</strong>
+              <span>Theme-aware specular falloff</span>
+            </div>
+          </div>
+          <div class="spot-card">
+            <div class="spot-content">
+              <span class="spot-kicker">04 / A11Y</span>
+              <strong>Reduced Motion</strong>
+              <span>Clean static fallback ready</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="specimen-controls">
+          <label class="ctrl-inline">
+            <span>Beam Radius</span>
+            <input type="range" id="spot-radius" min="140" max="420" value="250" />
+            <code id="spot-radius-val">250px</code>
+          </label>
+          <span class="mono-telemetry" id="spot-telemetry">pointer: idle</span>
+        </footer>
+      </article>
+
+      <!-- 03: 3D PERSPECTIVE TILT FOIL CARD -->
+      <article class="specimen card-frame" id="spec-tilt">
+        <header class="specimen-head">
+          <div>
+            <span class="spec-num">03</span>
+            <h2 class="spec-title">3D Perspective Tilt Foil Card</h2>
+          </div>
+          <div class="spec-actions">
+            <button type="button" class="micro-btn" data-inspect="tilt">Code</button>
+            <button type="button" class="micro-btn is-accent" data-copy-spec="tilt">Copy Snippet</button>
+          </div>
+        </header>
+        <p class="spec-desc">True 3D <code>preserve-3d</code> depth layers with angular holographic specular foil glaze and spring rest recovery.</p>
+
+        <div class="stage stage-tilt" id="tilt-stage">
+          <div class="tilt-card" id="tilt-card">
+            <div class="tilt-foil" aria-hidden="true"></div>
+            <div class="tilt-layer tilt-top">
+              <span class="tilt-chip">KINETIX // PASS</span>
+              <span class="tilt-serial">NO. 0042-CH</span>
+            </div>
+            <div class="tilt-layer tilt-mid">
+              <div class="tilt-heading">ZÜRICH STUDIO</div>
+              <div class="tilt-sub">Hardware-Accelerated Specular Surface</div>
+            </div>
+            <div class="tilt-layer tilt-bot">
+              <span>DEPTH: 28PX</span>
+              <span>60 FPS COMPOSITE</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="specimen-controls">
+          <label class="ctrl-inline">
+            <span>Max Tilt</span>
+            <input type="range" id="tilt-max" min="6" max="24" value="15" />
+            <code id="tilt-max-val">15°</code>
+          </label>
+          <span class="mono-telemetry" id="tilt-telemetry">rx: 0.0° · ry: 0.0°</span>
+        </footer>
+      </article>
+
+      <!-- 04: TACTILE PILL TAB SWITCHER -->
+      <article class="specimen card-frame" id="spec-tabs">
+        <header class="specimen-head">
+          <div>
+            <span class="spec-num">04</span>
+            <h2 class="spec-title">Tactile Pill Tab Switcher</h2>
+          </div>
+          <div class="spec-actions">
+            <button type="button" class="micro-btn" data-inspect="tabs">Code</button>
+            <button type="button" class="micro-btn is-accent" data-copy-spec="tabs">Copy Snippet</button>
+          </div>
+        </header>
+        <p class="spec-desc">Layout-measured sliding spring pill with dynamic width morphing, <code>ResizeObserver</code> sync, and arrow-key navigation.</p>
+
+        <div class="stage stage-tabs">
+          <div class="pill-tabs" id="demo-pill-tabs" role="tablist" aria-label="Architecture Layers">
+            <div class="pill-indicator" id="pill-indicator" aria-hidden="true"></div>
+            <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-tab-idx="0">Design</button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-idx="1">Physics</button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-idx="2">Tokens</button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-tab-idx="3">Export</button>
+          </div>
+
+          <div class="pill-panel" id="pill-panel" aria-live="polite">
+            <strong id="pill-panel-title">Modular Swiss Grid Architecture</strong>
+            <p id="pill-panel-body">Every component adheres to an 8px baseline rhythm with explicit hairline framing and predictable optical balance across all four palettes.</p>
+          </div>
+        </div>
+
+        <footer class="specimen-controls">
+          <span class="mono-telemetry">Try ← / → arrow keys while focused</span>
+          <span class="mono-telemetry" id="tab-telemetry">x: 0px · w: 0px</span>
+        </footer>
+      </article>
+
+      <!-- 05: ANIMATED COMMAND TOAST STACK -->
+      <article class="specimen card-frame specimen-wide" id="spec-toasts">
+        <header class="specimen-head">
+          <div>
+            <span class="spec-num">05</span>
+            <h2 class="spec-title">Animated Command Toast Stack</h2>
+          </div>
+          <div class="spec-actions">
+            <button type="button" class="micro-btn" data-inspect="toasts">Code</button>
+            <button type="button" class="micro-btn is-accent" data-copy-spec="toasts">Copy Snippet</button>
+          </div>
+        </header>
+        <p class="spec-desc">Depth-stacked notification engine with spring entrance, hover fan-out expansion, countdown timer bars, and interactive Undo actions.</p>
+
+        <div class="stage stage-toasts">
+          <div class="toast-trigger-row">
+            <button type="button" class="cmd-trigger" data-toast-type="success">
+              <span class="dot dot-ok"></span> Deploy Production
+            </button>
+            <button type="button" class="cmd-trigger" data-toast-type="info">
+              <span class="dot dot-info"></span> Sync Design Tokens
+            </button>
+            <button type="button" class="cmd-trigger" data-toast-type="warn">
+              <span class="dot dot-warn"></span> Latency Spike Alert
+            </button>
+            <button type="button" class="cmd-trigger" data-toast-type="undo">
+              <span class="dot dot-undo"></span> Archive Snapshot (Undo)
+            </button>
+            <button type="button" class="cmd-trigger cmd-clear" id="btn-clear-toasts">
+              Clear Stack
+            </button>
+          </div>
+          <div class="toast-hint">
+            Trigger multiple toasts quickly, then hover the stack in the bottom-right corner to fan out layers and pause auto-dismiss.
+          </div>
+        </div>
+
+        <footer class="specimen-controls">
+          <span class="mono-telemetry">Hover stack to expand &amp; pause decay</span>
+          <span class="mono-telemetry" id="toast-count-telemetry">active stack: 0</span>
+        </footer>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         06: LIVE CUBIC-BEZIER EASING PLAYGROUND (FLAGSHIP LAB)
+    ================================================================= -->
+    <section class="bezier-lab card-frame" id="spec-bezier" aria-label="Live Cubic-Bezier Easing Playground">
+      <header class="specimen-head">
+        <div>
+          <span class="spec-num">06</span>
+          <h2 class="spec-title">Live Cubic-Bezier Easing Playground</h2>
+        </div>
+        <div class="spec-actions">
+          <button type="button" class="micro-btn" data-inspect="bezier">Code</button>
+          <button type="button" class="micro-btn is-accent" id="btn-copy-bezier">Copy cubic-bezier()</button>
+        </div>
+      </header>
+      <p class="spec-desc">
+        Drag control handles <strong>P1</strong> and <strong>P2</strong> directly on the Canvas (including spring overshoot beyond <code>[0, 1]</code>) or select an architectural curve preset. Watch synchronized live translation, scale, and rotation previews.
+      </p>
+
+      <div class="bezier-grid">
+        <!-- Left: Interactive Canvas Editor -->
+        <div class="bezier-canvas-col">
+          <div class="canvas-frame">
+            <canvas id="bezier-canvas" width="420" height="360" aria-label="Interactive cubic-bezier curve canvas"></canvas>
+            <div class="canvas-legend">
+              <span><i class="dot-p1"></i> P1 (<span id="p1-readout">0.22, 1.36</span>)</span>
+              <span><i class="dot-p2"></i> P2 (<span id="p2-readout">0.36, 1.00</span>)</span>
+            </div>
+          </div>
+
+          <div class="bezier-presets" id="bezier-presets">
+            <button type="button" class="preset-pill is-active" data-curve="0.22,1.36,0.36,1">Spring Overshoot</button>
+            <button type="button" class="preset-pill" data-curve="0.16,1,0.3,1">Expo Out</button>
+            <button type="button" class="preset-pill" data-curve="0.2,0.9,0.2,1">Snappy Swiss</button>
+            <button type="button" class="preset-pill" data-curve="0.76,0,0.24,1">Quart In-Out</button>
+            <button type="button" class="preset-pill" data-curve="0.68,-0.55,0.27,1.45">Anticipate</button>
+            <button type="button" class="preset-pill" data-curve="0,0,1,1">Linear</button>
+          </div>
+        </div>
+
+        <!-- Right: Live Motion Preview Tracks & CSS Output -->
+        <div class="bezier-preview-col">
+          <div class="preview-toolbar">
+            <button type="button" class="studio-btn studio-btn-primary" id="btn-bezier-play">▶ Replay Curve</button>
+            <label class="ctrl-inline">
+              <span>Duration</span>
+              <input type="range" id="bezier-duration" min="200" max="1600" step="50" value="750" />
+              <code id="bezier-duration-val">750ms</code>
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" id="bezier-loop" checked />
+              <span>Auto-Loop</span>
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" id="bezier-velocity" checked />
+              <span>Velocity Overlay</span>
+            </label>
+          </div>
+
+          <div class="motion-tracks">
+            <div class="track-card">
+              <div class="track-label">
+                <span>TRANSLATE X</span>
+                <span class="mono-telemetry" id="puck-progress">t: 0.00</span>
+              </div>
+              <div class="puck-rail">
+                <div class="puck-ghost"></div>
+                <div class="puck-node" id="bezier-puck"></div>
+              </div>
+            </div>
+
+            <div class="track-split">
+              <div class="track-card">
+                <div class="track-label"><span>SCALE PULSE</span></div>
+                <div class="mini-stage">
+                  <div class="scale-orb" id="bezier-scale-orb"></div>
+                </div>
+              </div>
+              <div class="track-card">
+                <div class="track-label"><span>ROTATION DIAL</span></div>
+                <div class="mini-stage">
+                  <div class="rot-dial" id="bezier-rot-dial">
+                    <span class="rot-needle"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="css-output-box">
+            <div class="css-output-head">
+              <span class="mono-label">CSS TRANSITION OUTPUT</span>
+              <button type="button" class="micro-btn" id="btn-copy-transition">Copy Full CSS</button>
+            </div>
+            <code class="css-output-code" id="bezier-css-output">transition: transform 750ms cubic-bezier(0.22, 1.36, 0.36, 1);</code>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <span>Kinetix UI · Swiss Motion &amp; Token Studio</span>
+      <span>Pure HTML · CSS Custom Properties · Vanilla JS · MIT License (2026 POSTYZX)</span>
+    </div>
+  </footer>
+
+  <!-- Code Inspector Modal -->
+  <div class="modal-backdrop" id="code-modal" hidden>
+    <div class="modal-sheet card-frame" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="mono-label">PRODUCTION SNIPPET · ZERO DEPENDENCIES</span>
+          <h3 id="modal-title">Specimen Code</h3>
+        </div>
+        <div class="spec-actions">
+          <button type="button" class="studio-btn studio-btn-primary" id="btn-modal-copy">Copy Code</button>
+          <button type="button" class="studio-btn studio-btn-outline" id="btn-modal-close">Close (Esc)</button>
+        </div>
+      </div>
+      <pre class="modal-code"><code id="modal-code-body"></code></pre>
+    </div>
+  </div>
+
+  <!-- Live Toast Stack Viewport -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
